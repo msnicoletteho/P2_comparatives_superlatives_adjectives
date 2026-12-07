@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squishy Adjectives Adventure! | Primary 2 English</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Fredoka for playful, rounded Primary 2 readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       SQUISHY THEME & TACTILE CSS ANIMATIONS
+       ========================================================================== */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff1f5 0%, #f0f9ff 50%, #fefce8 100%);
+      --squish-pink: #ff6b9d;
+      --squish-purple: #9b5de5;
+      --squish-mint: #00bbf9;
+      --squish-lime: #00f5d4;
+      --squish-yellow: #fee440;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Tactile 3D Squishy Card & Button Shadows */
+    .squishy-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 2rem;
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 14px 28px -6px rgba(155, 93, 229, 0.16),
+        0 6px 0px 0px rgba(203, 213, 225, 0.65),
+        inset 0 4px 10px rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .squishy-btn {
+      border-radius: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 0px rgba(0, 0, 0, 0.16), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .squishy-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 9px 0px rgba(0, 0, 0, 0.16), inset 0 3px 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .squishy-btn:active {
+      transform: translateY(4px) scale(0.95, 1.04);
+      box-shadow: 0 2px 0px rgba(0, 0, 0, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Keyframe Animations for Visual Learners */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes jellyBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.16, 0.84); }
+      45% { transform: scale(0.88, 1.12); }
+      65% { transform: scale(1.06, 0.94); }
+      82% { transform: scale(0.98, 1.02); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @keyframes slideInPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 107, 157, 0); }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-jelly { animation: jellyBounce 0.65s ease; }
+    .animate-slide-pop { animation: slideInPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-glow { animation: glowPulse 2.2s infinite; }
+
+    /* Interactive Flip Card in Learning Deck */
+    .flip-card-inner {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Decorative Floating Blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(45px);
+      opacity: 0.45;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <!-- Soft Squishy Background Blobs -->
+  <div class="bg-blob w-72 h-72 bg-pink-300 top-4 left-4 animate-float"></div>
+  <div class="bg-blob w-80 h-80 bg-sky-300 bottom-10 right-6 animate-float" style="animation-delay: 1.2s;"></div>
+  <div class="bg-blob w-64 h-64 bg-amber-200 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- ==========================================================================
+       TOP NAVIGATION & PERSISTENT CONTROLS (Audio Toggle, Difficulty Switcher, Progress)
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 px-3 pt-3 pb-2">
+    <div class="max-w-5xl mx-auto squishy-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-white/95">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <span id="headerAvatarDisplay" class="text-3xl animate-float">🧸</span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-purple-700 leading-tight">Squishy Adjectives!</h1>
+          <p class="text-xs font-medium text-slate-500">Primary 2 English • Comparative &amp; Superlative</p>
+        </div>
+      </div>
+
+      <!-- Persistent Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Mandatory TTS Read-Aloud ON/OFF Toggle Switch -->
+        <button
+          id="ttsToggleBtn"
+          onclick="toggleTTS()"
+          aria-pressed="true"
+          class="squishy-btn px-3.5 py-2 text-xs sm:text-sm bg-emerald-400 text-slate-900 flex items-center gap-1.5"
+          title="Turn voice reading on or off"
+        >
+          <span id="ttsIcon">🔊</span>
+          <span id="ttsLabel">Read Aloud: ON</span>
+        </button>
+
+        <!-- Dynamic Difficulty Switcher (Visible during Practice Game) -->
+        <div id="midGameDifficultyWrapper" class="hidden flex items-center gap-1.5 bg-purple-100 px-2.5 py-1.5 rounded-2xl border-2 border-purple-200">
+          <span class="text-xs font-bold text-purple-800 hidden sm:inline">Level:</span>
+          <select
+            id="midGameDifficultySelect"
+            onchange="switchDifficultyMidGame(this.value)"
+            aria-label="Switch Difficulty Level"
+            class="bg-white text-purple-900 font-bold text-xs sm:text-sm rounded-xl px-2.5 py-1 border-2 border-purple-300 focus:outline-none cursor-pointer"
+          >
+            <option value="Easy">🌱 Easy</option>
+            <option value="Medium" selected>⭐ Medium</option>
+            <option value="Challenge">🚀 Challenge</option>
+          </select>
+        </div>
+
+        <!-- Leaderboard Quick View Button -->
+        <button
+          onclick="openLeaderboardModal()"
+          class="squishy-btn px-3.5 py-2 text-xs sm:text-sm bg-amber-300 text-amber-950 flex items-center gap-1.5"
+        >
+          <span>🏆</span>
+          <span class="hidden sm:inline">Class Stars</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APPLICATION CONTAINER
+       ========================================================================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+
+    <!-- ========================================================================
+         SCREEN 1: STUDENT CHECK-IN & LEARNER AGENCY CHOICE
+         ======================================================================== -->
+    <section id="screenCheckIn" class="squishy-card p-6 sm:p-10 animate-slide-pop">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-pink-100 text-pink-700 font-bold px-4 py-1.5 rounded-full text-sm mb-3">
+          <span>🇸🇬 MOE Primary 2 English Mission</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-purple-800 mb-2">
+          Welcome to the Squishy Toy Factory!
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mb-6">
+          Help Chef Mochi sort the squishy toys before recess! Enter your details and choose your squish-buddy to begin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <!-- Student Name & Open-Ended Class Input -->
+        <div class="bg-sky-50/90 p-5 rounded-3xl border-2 border-sky-200 space-y-4">
+          <h3 class="text-lg font-bold text-sky-900 flex items-center gap-2">
+            <span>📛</span> Your Explorer Pass
+          </h3>
+          <div>
+            <label for="studentNameInput" class="block text-sm font-bold text-slate-700 mb-1">
+              Your Name:
+            </label>
+            <input
+              id="studentNameInput"
+              type="text"
+              placeholder="e.g. Aiden Tan"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 bg-white text-lg font-semibold text-slate-800 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+          <div>
+            <label for="studentClassInput" class="block text-sm font-bold text-slate-700 mb-1">
+              Your Class (Type your class):
+            </label>
+            <input
+              id="studentClassInput"
+              type="text"
+              placeholder="e.g. 2 Care or 2 Integrity"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 bg-white text-lg font-semibold text-slate-800 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+          <p id="checkInError" class="hidden text-sm font-bold text-rose-600 bg-rose-100 px-3 py-2 rounded-xl">
+            Oops! Please type both your Name and Class so we can save your stars!
+          </p>
+        </div>
+
+        <!-- Learner Agency: Avatar & Starting Path Choice -->
+        <div class="bg-pink-50/90 p-5 rounded-3xl border-2 border-pink-200 space-y-4">
+          <h3 class="text-lg font-bold text-pink-900 flex items-center gap-2">
+            <span>✨</span> Pick Your Squishy Buddy
+          </h3>
+          <div id="avatarPicker" class="grid grid-cols-4 gap-2.5">
+            <button type="button" onclick="selectAvatar('🧸', this)" class="avatar-opt squishy-btn bg-white border-4 border-purple-500 py-3 text-3xl">🧸</button>
+            <button type="button" onclick="selectAvatar('🐙', this)" class="avatar-opt squishy-btn bg-white border-2 border-pink-200 py-3 text-3xl">🐙</button>
+            <button type="button" onclick="selectAvatar('🦖', this)" class="avatar-opt squishy-btn bg-white border-2 border-pink-200 py-3 text-3xl">🦖</button>
+            <button type="button" onclick="selectAvatar('🦄', this)" class="avatar-opt squishy-btn bg-white border-2 border-pink-200 py-3 text-3xl">🦄</button>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">
+              Choose Starting Game Difficulty (Default: Medium):
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setInitialDifficulty('Easy', this)" class="diff-init-btn squishy-btn py-2 px-2 text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200">
+                🌱 Easy
+              </button>
+              <button type="button" onclick="setInitialDifficulty('Medium', this)" class="diff-init-btn squishy-btn py-2 px-2 text-xs sm:text-sm bg-purple-500 text-white border-2 border-purple-700">
+                ⭐ Medium
+              </button>
+              <button type="button" onclick="setInitialDifficulty('Challenge', this)" class="diff-init-btn squishy-btn py-2 px-2 text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200">
+                🚀 Challenge
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Learning Deck vs Direct Practice -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          onclick="startJourney('deck')"
+          class="squishy-btn w-full sm:w-auto px-8 py-4 text-lg bg-gradient-to-r from-pink-500 to-purple-600 text-white animate-glow flex items-center justify-center gap-2"
+        >
+          <span>📖</span>
+          <span>1. Start Interactive Learning Deck</span>
+        </button>
+        <button
+          onclick="startJourney('game')"
+          class="squishy-btn w-full sm:w-auto px-7 py-4 text-lg bg-amber-400 text-slate-900 flex items-center justify-center gap-2"
+        >
+          <span>🎮</span>
+          <span>2. Jump to Practice Game</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 2: INTERACTIVE LEARNING DECK (6 Rich Visual Slides)
+         ======================================================================== -->
+    <section id="screenDeck" class="hidden space-y-5">
+      <!-- Deck Progress Trail -->
+      <div class="squishy-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="bg-purple-100 text-purple-800 font-bold px-3 py-1 rounded-full text-sm" id="deckSlideCounter">
+            Slide 1 of 6
+          </span>
+          <button
+            onclick="readCurrentSlide()"
+            class="squishy-btn bg-sky-400 text-slate-900 px-3 py-1 text-sm flex items-center gap-1"
+          >
+            <span>🗣️</span> Read Slide
+          </button>
+        </div>
+
+        <!-- Visual Sticker Trail -->
+        <div id="deckTrailDots" class="flex items-center gap-2"></div>
+
+        <button
+          onclick="switchToGameFromDeck()"
+          class="squishy-btn bg-emerald-400 text-slate-900 px-4 py-1.5 text-sm font-bold"
+        >
+          Play Game Now 🎮
+        </button>
+      </div>
+
+      <!-- Dynamic Slide Container -->
+      <div id="deckSlideStage" class="squishy-card p-6 sm:p-10 min-h-[430px] flex flex-col justify-between animate-slide-pop">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Deck Navigation Controls -->
+      <div class="flex items-center justify-between gap-4">
+        <button
+          id="prevSlideBtn"
+          onclick="changeSlide(-1)"
+          class="squishy-btn px-6 py-3.5 bg-white text-slate-700 border-2 border-slate-200 text-base sm:text-lg disabled:opacity-40"
+        >
+          ⬅️ Back
+        </button>
+        <button
+          id="nextSlideBtn"
+          onclick="changeSlide(1)"
+          class="squishy-btn px-8 py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-base sm:text-lg"
+        >
+          Next Squishy Card ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 3: GAMIFIED PRACTICE MISSION
+         ======================================================================== -->
+    <section id="screenGame" class="hidden space-y-5">
+      <!-- Mission Status Bar: Urgency Timer, Progress Trail, Score & Streak -->
+      <div class="squishy-card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <!-- Playful Urgency Timer -->
+          <div class="flex items-center gap-2 bg-rose-100 border-2 border-rose-200 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl">⏰</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-rose-700">Recess Countdown</div>
+              <div id="timerDisplay" class="text-base font-bold text-rose-900">02:30</div>
+            </div>
+          </div>
+
+          <!-- Progress Counter -->
+          <div class="flex items-center gap-2 bg-sky-100 border-2 border-sky-200 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl">🗺️</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-sky-700">Toy Box</div>
+              <div id="questionProgressText" class="text-base font-bold text-sky-900">1 / 10</div>
+            </div>
+          </div>
+
+          <!-- Streak Multiplier Badge -->
+          <div class="flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl">🔥</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-amber-800">Streak</div>
+              <div id="streakDisplay" class="text-base font-bold text-amber-950">0 in a row</div>
+            </div>
+          </div>
+
+          <!-- Total Score -->
+          <div class="flex items-center gap-2 bg-emerald-100 border-2 border-emerald-300 px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl">⭐</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-emerald-800">Squish Stars</div>
+              <div id="scoreDisplay" class="text-base font-bold text-emerald-950">0 pts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border-2 border-slate-200 p-0.5">
+          <div
+            id="gameProgressBar"
+            class="h-full bg-gradient-to-r from-pink-400 via-purple-500 to-sky-400 rounded-full transition-all duration-500"
+            style="width: 10%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="squishy-card p-6 sm:p-8 animate-slide-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="questionSkillTag" class="bg-purple-100 text-purple-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+            Comparing 2 Things (-er)
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="backToDeckFromGame()"
+              class="squishy-btn bg-slate-100 text-slate-700 px-3 py-1.5 text-xs sm:text-sm"
+            >
+              📖 Quick Notes
+            </button>
+            <button
+              onclick="speakCurrentQuestion()"
+              class="squishy-btn bg-sky-400 text-slate-900 px-3.5 py-1.5 text-xs sm:text-sm flex items-center gap-1"
+            >
+              <span>🔊</span> Hear Sentence
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Aid Stage (Interactive Diagram) -->
+        <div id="questionVisualAid" class="bg-gradient-to-r from-pink-50 via-purple-50 to-sky-50 border-2 border-purple-100 rounded-3xl p-4 mb-5 flex flex-wrap items-center justify-center gap-6">
+          <!-- Populated dynamically with scaled SVG/Emoji visual comparisons -->
+        </div>
+
+        <!-- Sentence Prompt -->
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <p id="questionPromptText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed">
+            Loading question...
+          </p>
+          <p id="questionBaseWordHint" class="text-sm font-semibold text-purple-600 mt-1">
+            Base adjective: (big)
+          </p>
+        </div>
+
+        <!-- Multiple Choice Squishy Buttons -->
+        <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Immediate Feedback & Socratic Guidance Box -->
+        <div id="feedbackBanner" class="hidden mt-6 max-w-2xl mx-auto p-4 rounded-3xl border-2 text-center animate-slide-pop">
+          <p id="feedbackTitle" class="text-lg font-bold mb-1"></p>
+          <p id="feedbackMessage" class="text-sm sm:text-base font-medium"></p>
+          <button
+            id="nextQuestionBtn"
+            onclick="advanceQuestion()"
+            class="hidden mt-4 squishy-btn px-7 py-3 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 text-base font-bold"
+          >
+            Next Squishy Toy ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 4: MISSION COMPLETE & REAL-TIME CLASS LEADERBOARD
+         ======================================================================== -->
+    <section id="screenSummary" class="hidden space-y-6 animate-slide-pop">
+      <div class="squishy-card p-6 sm:p-10 text-center">
+        <div class="text-6xl mb-3 animate-jelly">🎉</div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-purple-800 mb-2">
+          Squish-tastic Work, <span id="summaryStudentName">Explorer</span>!
+        </h2>
+        <p class="text-slate-600 text-lg mb-6">
+          You helped Chef Mochi sort all the squishy toys before recess!
+        </p>
+
+        <!-- Stats Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-6">
+          <div class="bg-amber-50 border-2 border-amber-200 p-4 rounded-3xl">
+            <div class="text-2xl mb-1">⭐</div>
+            <div class="text-xs font-bold text-amber-800 uppercase">Total Score</div>
+            <div id="finalScoreStat" class="text-2xl font-bold text-amber-950">0</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-3xl">
+            <div class="text-2xl mb-1">🎯</div>
+            <div class="text-xs font-bold text-emerald-800 uppercase">First-Try Hits</div>
+            <div id="finalFirstTryStat" class="text-2xl font-bold text-emerald-950">0/10</div>
+          </div>
+          <div class="bg-pink-50 border-2 border-pink-200 p-4 rounded-3xl">
+            <div class="text-2xl mb-1">🔥</div>
+            <div class="text-xs font-bold text-pink-800 uppercase">Best Streak</div>
+            <div id="finalStreakStat" class="text-2xl font-bold text-pink-950">0</div>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-200 p-4 rounded-3xl">
+            <div class="text-2xl mb-1">🏅</div>
+            <div class="text-xs font-bold text-purple-800 uppercase">Level Badge</div>
+            <div id="finalLevelStat" class="text-xl font-bold text-purple-950">Medium</div>
+          </div>
+        </div>
+
+        <!-- Sync Status Indicator -->
+        <div id="syncStatusPill" class="inline-flex items-center gap-2 bg-sky-100 text-sky-900 px-4 py-2 rounded-full text-sm font-bold mb-6">
+          <span>☁️</span>
+          <span id="syncStatusText">Saving your stars to the class board...</span>
+        </div>
+
+        <!-- Action Buttons: Replay with Fresh Questions or Try Another Level -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            onclick="replaySameLevel()"
+            class="squishy-btn px-6 py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-base"
+          >
+            🔄 Play Again (New Shuffled Questions!)
+          </button>
+          <button
+            onclick="stepUpChallenge()"
+            class="squishy-btn px-6 py-3.5 bg-amber-400 text-slate-900 text-base"
+          >
+            🚀 Try Challenge Level
+          </button>
+        </div>
+      </div>
+
+      <!-- Embedded Live Class Leaderboard -->
+      <div class="squishy-card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-2xl font-bold text-purple-800 flex items-center gap-2">
+            <span>🏆</span> Live Class Squishy Leaderboard
+          </h3>
+          <button
+            onclick="fetchLiveLeaderboard('summaryLeaderboardBody')"
+            class="squishy-btn bg-sky-100 text-sky-900 px-3.5 py-1.5 text-sm"
+          >
+            🔄 Refresh Scores
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-purple-100 text-xs uppercase text-slate-500">
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">Student</th>
+                <th class="py-3 px-3">Class</th>
+                <th class="py-3 px-3">Level</th>
+                <th class="py-3 px-3 text-right">Stars</th>
+              </tr>
+            </thead>
+            <tbody id="summaryLeaderboardBody" class="divide-y divide-slate-100 text-sm sm:text-base font-semibold">
+              <tr>
+                <td colspan="5" class="py-6 text-center text-slate-400">Loading live class stars...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       INTENTIONAL PAUSE MODAL: "BRAIN REST & THINK-PAIR-SHARE" (Pedagogical Rule #5)
+       ========================================================================== -->
+  <div id="brainRestModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="squishy-card max-w-lg w-full p-6 sm:p-8 text-center animate-slide-pop bg-white">
+      <div class="text-5xl mb-2 animate-float">🧘‍♂️✨</div>
+      <span class="bg-teal-100 text-teal-800 font-bold text-xs px-3 py-1 rounded-full uppercase">
+        Brain Rest • Halfway Checkpoint!
+      </span>
+      <h3 class="text-2xl font-bold text-purple-800 mt-2 mb-2">
+        Pause &amp; Stretch Your Squishy Brain!
+      </h3>
+      <p class="text-slate-600 text-base mb-4">
+        Take one deep breath! Turn to your shoulder partner or whisper to your Squishy Buddy:
+      </p>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-left space-y-2 mb-5">
+        <p class="font-bold text-amber-950 text-sm sm:text-base">
+          💡 Quick Check:
+        </p>
+        <p class="text-slate-700 text-sm sm:text-base">
+          1. When we compare <strong>2 things</strong>, we usually add <span class="font-bold text-pink-600">-er</span> or use <span class="font-bold text-pink-600">more</span>.
+        </p>
+        <p class="text-slate-700 text-sm sm:text-base">
+          2. When we compare <strong>3 or more things</strong>, we usually add <span class="font-bold text-purple-600">-est</span> or use <span class="font-bold text-purple-600">most</span>!
+        </p>
+      </div>
+      <button
+        onclick="closeBrainRestModal()"
+        class="squishy-btn w-full py-3.5 bg-gradient-to-r from-teal-400 to-emerald-500 text-slate-950 text-lg font-bold"
+      >
+        I'm Ready for the Next 5 Toys! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       GLOBAL LEADERBOARD MODAL (Accessible anytime from top header)
+       ========================================================================== -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="squishy-card max-w-2xl w-full p-6 sm:p-8 animate-slide-pop bg-white max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-purple-100 pb-3 mb-4">
+        <h3 class="text-2xl font-bold text-purple-800 flex items-center gap-2">
+          <span>🏆</span> Class Squishy Hall of Fame
+        </h3>
+        <button onclick="closeLeaderboardModal()" class="squishy-btn bg-rose-100 text-rose-800 px-3 py-1 text-sm">
+          ✖ Close
+        </button>
+      </div>
+      <div class="overflow-y-auto flex-1">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-purple-100 text-xs uppercase text-slate-500">
+              <th class="py-2.5 px-2">Rank</th>
+              <th class="py-2.5 px-2">Student</th>
+              <th class="py-2.5 px-2">Class</th>
+              <th class="py-2.5 px-2">Level</th>
+              <th class="py-2.5 px-2 text-right">Stars</th>
+            </tr>
+          </thead>
+          <tbody id="modalLeaderboardBody" class="divide-y divide-slate-100 text-sm font-semibold">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-slate-400">Fetching live scores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+        <span class="text-xs text-slate-500">Live-synced across all classroom tablets</span>
+        <button onclick="fetchLiveLeaderboard('modalLeaderboardBody')" class="squishy-btn bg-sky-400 text-slate-900 px-4 py-2 text-sm">
+          🔄 Refresh Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       TEACHER CONFIGURATION: PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+       ========================================================================== */
+    const GOOGLE_APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+    /* ==========================================================================
+       GLOBAL STATE
+       ========================================================================== */
+    const state = {
+      studentName: "",
+      studentClass: "",
+      avatar: "🧸",
+      ttsEnabled: true,
+      difficulty: "Medium", // Default starting difficulty: Medium
+      currentSlide: 0,
+      questions: [],
+      currentQIndex: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      firstTryCount: 0,
+      currentAttemptCount: 0,
+      questionSolved: false,
+      mistakeTags: [],
+      timerSeconds: 150,
+      timerInterval: null,
+      brainRestShown: false
+    };
+
+    /* ==========================================================================
+       WEB AUDIO API SYNTHESIZER (Works even when TTS Read-Aloud is OFF!)
+       ========================================================================== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSquishPop() {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(320, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playCorrectChime() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const startTime = ctx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.22, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function playGentleRetry() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [330, 277.18]; // Gentle descending boing
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const startTime = ctx.currentTime + idx * 0.14;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.18, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function playSlideWhoosh() {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(240, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(480, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.16);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       WEB SPEECH API TEXT-TO-SPEECH (With Mandatory Blank Pronunciation & Toggle)
+       ========================================================================== */
+    function toggleTTS() {
+      playSquishPop();
+      state.ttsEnabled = !state.ttsEnabled;
+      const btn = document.getElementById("ttsToggleBtn");
+      const icon = document.getElementById("ttsIcon");
+      const label = document.getElementById("ttsLabel");
+
+      btn.setAttribute("aria-pressed", String(state.ttsEnabled));
+      if (state.ttsEnabled) {
+        btn.classList.remove("bg-slate-200", "text-slate-600");
+        btn.classList.add("bg-emerald-400", "text-slate-900");
+        icon.textContent = "🔊";
+        label.textContent = "Read Aloud: ON";
+        speakText("Read aloud is now turned on!");
+      } else {
+        btn.classList.remove("bg-emerald-400", "text-slate-900");
+        btn.classList.add("bg-slate-200", "text-slate-600");
+        icon.textContent = "🔇";
+        label.textContent = "Read Aloud: OFF";
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    function speakText(rawText) {
+      if (!state.ttsEnabled) return;
+      if (!("speechSynthesis" in window)) return;
+
+      // MANDATORY RULE: Replace underscores/blanks so TTS says "blank" naturally
+      const cleanedText = rawText
+        .replace(/_{2,}/g, " blank ")
+        .replace(/\[blank\]/gi, " blank ")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(cleanedText);
+      utterance.lang = "en-SG";
+      utterance.rate = 0.92; // Clear, friendly pace for Primary 2 learners
+      utterance.pitch = 1.08;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* ==========================================================================
+       CHECK-IN & LEARNER AGENCY HANDLERS
+       ========================================================================== */
+    function selectAvatar(emoji, btnEl) {
+      playSquishPop();
+      state.avatar = emoji;
+      document.getElementById("headerAvatarDisplay").textContent = emoji;
+      document.querySelectorAll(".avatar-opt").forEach((b) => {
+        b.classList.remove("border-4", "border-purple-500", "animate-jelly");
+        b.classList.add("border-2", "border-pink-200");
+      });
+      btnEl.classList.remove("border-2", "border-pink-200");
+      btnEl.classList.add("border-4", "border-purple-500", "animate-jelly");
+    }
+
+    function setInitialDifficulty(level, btnEl) {
+      playSquishPop();
+      state.difficulty = level;
+      document.getElementById("midGameDifficultySelect").value = level;
+      document.querySelectorAll(".diff-init-btn").forEach((b) => {
+        b.classList.remove("bg-purple-500", "text-white", "border-purple-700");
+        b.classList.add("bg-white", "text-slate-700", "border-slate-200");
+      });
+      btnEl.classList.remove("bg-white", "text-slate-700", "border-slate-200");
+      btnEl.classList.add("bg-purple-500", "text-white", "border-purple-700");
+    }
+
+    function startJourney(destination) {
+      playSquishPop();
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      const classVal = document.getElementById("studentClassInput").value.trim();
+      const errBox = document.getElementById("checkInError");
+
+      if (!nameVal || !classVal) {
+        errBox.classList.remove("hidden");
+        playGentleRetry();
+        speakText("Please type your name and your class first!");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      state.studentName = nameVal;
+      state.studentClass = classVal;
+
+      document.getElementById("screenCheckIn").classList.add("hidden");
+
+      if (destination === "deck") {
+        openLearningDeck();
+      } else {
+        startPracticeGame();
+      }
+    }
+
+    /* ==========================================================================
+       INTERACTIVE LEARNING DECK DATA & RENDERING (MOE P2 Syllabus Aligned)
+       ========================================================================== */
+    const learningSlides = [
+      {
+        title: "What Do Adjectives Do?",
+        tts: "Adjectives are describing words! They tell us more about nouns, like how big, soft, or delicious a squishy toy is.",
+        html: `
+          <div class="text-center space-y-5">
+            <span class="bg-pink-100 text-pink-700 font-bold px-4 py-1 rounded-full text-sm">Step 1: Meet Adjectives</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-purple-800">Adjectives Describe Nouns!</h2>
+            <p class="text-lg text-slate-600 max-w-xl mx-auto">
+              Tap each squishy toy below to see its describing word bounce!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2">
+              <button onclick="this.classList.remove('animate-jelly'); void this.offsetWidth; this.classList.add('animate-jelly'); playSquishPop(); speakText('A big bear!');"
+                class="squishy-btn bg-amber-100 border-4 border-amber-300 p-6 flex flex-col items-center">
+                <span class="text-6xl mb-2">🧸</span>
+                <span class="text-xl font-bold text-amber-900">big</span>
+                <span class="text-xs text-amber-700 mt-1">Tap to squish!</span>
+              </button>
+              <button onclick="this.classList.remove('animate-jelly'); void this.offsetWidth; this.classList.add('animate-jelly'); playSquishPop(); speakText('A soft octopus!');"
+                class="squishy-btn bg-pink-100 border-4 border-pink-300 p-6 flex flex-col items-center">
+                <span class="text-6xl mb-2">🐙</span>
+                <span class="text-xl font-bold text-pink-900">soft</span>
+                <span class="text-xs text-pink-700 mt-1">Tap to squish!</span>
+              </button>
+              <button onclick="this.classList.remove('animate-jelly'); void this.offsetWidth; this.classList.add('animate-jelly'); playSquishPop(); speakText('A delicious cupcake!');"
+                class="squishy-btn bg-sky-100 border-4 border-sky-300 p-6 flex flex-col items-center">
+                <span class="text-6xl mb-2">🧁</span>
+                <span class="text-xl font-bold text-sky-900">delicious</span>
+                <span class="text-xs text-sky-700 mt-1">Tap to squish!</span>
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Comparing 2 Things: Add -er",
+        tts: "When we compare two things, we add e r to short adjectives. Look! The blue ball is big. The pink ball is bigger than the blue ball!",
+        html: `
+          <div class="text-center space-y-5">
+            <span class="bg-sky-100 text-sky-800 font-bold px-4 py-1 rounded-full text-sm">Step 2: Comparing 2 Things</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-purple-800">Use <span class="text-pink-600">-er</span> + <span class="text-sky-600">than</span>!</h2>
+            <div class="flex flex-wrap items-end justify-center gap-8 bg-sky-50 p-6 rounded-3xl border-2 border-sky-200 max-w-2xl mx-auto">
+              <div class="text-center">
+                <div class="text-5xl mb-2">🏀</div>
+                <div class="font-bold text-slate-700 text-lg">big</div>
+              </div>
+              <div class="text-3xl font-bold text-purple-400 pb-4">VS</div>
+              <div class="text-center animate-float">
+                <div class="text-8xl mb-2">🏀</div>
+                <div class="font-bold text-pink-600 text-2xl">bigger</div>
+              </div>
+            </div>
+            <p class="text-lg sm:text-xl font-semibold text-slate-700">
+              "The second ball is <span class="bg-pink-100 text-pink-700 px-2.5 py-0.5 rounded-xl font-bold">bigger than</span> the first ball."
+            </p>
+            <div class="inline-block bg-amber-100 text-amber-900 text-sm font-bold px-4 py-2 rounded-2xl">
+              ✨ Spelling Tip: For short words like <u>big</u>, double the last letter: bi<u>gg</u>er!
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Comparing 3 or More: Add -est",
+        tts: "When we compare three or more things, we add e s t and put the word the in front. Big, bigger, the biggest!",
+        html: `
+          <div class="text-center space-y-5">
+            <span class="bg-purple-100 text-purple-800 font-bold px-4 py-1 rounded-full text-sm">Step 3: Comparing 3 or More Things</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-purple-800">Use <span class="text-purple-600">the</span> + <span class="text-pink-600">-est</span>!</h2>
+            <div class="flex flex-wrap items-end justify-center gap-6 bg-purple-50 p-6 rounded-3xl border-2 border-purple-200 max-w-3xl mx-auto">
+              <div class="text-center">
+                <div class="text-4xl mb-2">🧸</div>
+                <div class="font-bold text-slate-700">big</div>
+              </div>
+              <div class="text-center">
+                <div class="text-6xl mb-2">🧸</div>
+                <div class="font-bold text-pink-600 text-lg">bigger</div>
+              </div>
+              <div class="text-center animate-float">
+                <div class="text-8xl mb-2">🧸</div>
+                <div class="font-bold text-purple-700 text-2xl">the biggest!</div>
+              </div>
+            </div>
+            <p class="text-lg sm:text-xl font-semibold text-slate-700">
+              "The third teddy bear is <span class="bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-xl font-bold">the biggest</span> of all!"
+            </p>
+          </div>
+        `
+      },
+      {
+        title: "Long Adjectives: More & Most!",
+        tts: "For long describing words like delicious, we do not add e r or e s t. We use more delicious for two things, and most delicious for three or more!",
+        html: `
+          <div class="text-center space-y-5">
+            <span class="bg-amber-100 text-amber-800 font-bold px-4 py-1 rounded-full text-sm">Step 4: Long Adjectives (3+ Syllables)</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-purple-800">Use <span class="text-pink-600">more</span> &amp; <span class="text-purple-600">most</span>!</h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+              Clap the beats: <strong>de - li - cious</strong> (3 claps!). Long words use <strong>more</strong> and <strong>most</strong>!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+              <div class="bg-white border-2 border-slate-200 p-4 rounded-3xl">
+                <div class="text-4xl mb-1">🍪</div>
+                <div class="font-bold text-slate-700 text-lg">delicious</div>
+                <div class="text-xs text-slate-500">1 cookie</div>
+              </div>
+              <div class="bg-pink-50 border-2 border-pink-300 p-4 rounded-3xl">
+                <div class="text-5xl mb-1">🧁</div>
+                <div class="font-bold text-pink-700 text-lg">more delicious</div>
+                <div class="text-xs text-pink-600">Comparing 2 treats</div>
+              </div>
+              <div class="bg-purple-50 border-2 border-purple-300 p-4 rounded-3xl">
+                <div class="text-6xl mb-1">🎂</div>
+                <div class="font-bold text-purple-700 text-lg">most delicious</div>
+                <div class="text-xs text-purple-600">Best of 3 or more!</div>
+              </div>
+            </div>
+            <div class="inline-block bg-rose-100 text-rose-800 text-sm font-bold px-4 py-2 rounded-2xl">
+              🚫 Watch Out! Never say "more bigger" or "deliciouser"!
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Interactive Squishy Flip Cards!",
+        tts: "Tap each squishy card to flip it over and reveal the comparative and superlative forms!",
+        html: `
+          <div class="text-center space-y-4">
+            <span class="bg-emerald-100 text-emerald-800 font-bold px-4 py-1 rounded-full text-sm">Step 5: Tap to Flip &amp; Discover</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-purple-800">Tap Each Card to Reveal Its Family!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2">
+              <!-- Card 1 -->
+              <div onclick="this.classList.toggle('flipped'); playSquishPop(); speakText('Happy, happier, happiest!');"
+                class="flip-card h-48 cursor-pointer perspective">
+                <div class="flip-card-inner relative w-full h-full">
+                  <div class="flip-front absolute inset-0 bg-amber-100 border-4 border-amber-300 rounded-3xl flex flex-col items-center justify-center p-4">
+                    <span class="text-5xl mb-2">😊</span>
+                    <span class="text-2xl font-bold text-amber-900">happy</span>
+                    <span class="text-xs font-bold text-amber-700 mt-2">Tap to flip! 🔄</span>
+                  </div>
+                  <div class="flip-back absolute inset-0 bg-amber-400 text-amber-950 rounded-3xl flex flex-col items-center justify-center p-4">
+                    <div class="text-sm font-bold">y ➡️ ier / iest</div>
+                    <div class="text-xl font-bold mt-1">happier</div>
+                    <div class="text-2xl font-bold text-purple-900">happiest</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div onclick="this.classList.toggle('flipped'); playSquishPop(); speakText('Colourful, more colourful, most colourful!');"
+                class="flip-card h-48 cursor-pointer">
+                <div class="flip-card-inner relative w-full h-full">
+                  <div class="flip-front absolute inset-0 bg-pink-100 border-4 border-pink-300 rounded-3xl flex flex-col items-center justify-center p-4">
+                    <span class="text-5xl mb-2">🌈</span>
+                    <span class="text-2xl font-bold text-pink-900">colourful</span>
+                    <span class="text-xs font-bold text-pink-700 mt-2">Tap to flip! 🔄</span>
+                  </div>
+                  <div class="flip-back absolute inset-0 bg-pink-500 text-white rounded-3xl flex flex-col items-center justify-center p-4">
+                    <div class="text-sm font-bold">Long word!</div>
+                    <div class="text-xl font-bold mt-1">more colourful</div>
+                    <div class="text-2xl font-bold text-amber-200">most colourful</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div onclick="this.classList.toggle('flipped'); playSquishPop(); speakText('Good, better, best! That is a special irregular word.');"
+                class="flip-card h-48 cursor-pointer">
+                <div class="flip-card-inner relative w-full h-full">
+                  <div class="flip-front absolute inset-0 bg-sky-100 border-4 border-sky-300 rounded-3xl flex flex-col items-center justify-center p-4">
+                    <span class="text-5xl mb-2">🌟</span>
+                    <span class="text-2xl font-bold text-sky-900">good</span>
+                    <span class="text-xs font-bold text-sky-700 mt-2">Special Word! Tap 🔄</span>
+                  </div>
+                  <div class="flip-back absolute inset-0 bg-sky-500 text-white rounded-3xl flex flex-col items-center justify-center p-4">
+                    <div class="text-sm font-bold">Super Special!</div>
+                    <div class="text-xl font-bold mt-1">better</div>
+                    <div class="text-2xl font-bold text-amber-200">best</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Ready for Chef Mochi's Challenge?",
+        tts: "You are ready! Remember: look for clues like than for two things, and the or of all for three or more things. Let's start the practice game!",
+        html: `
+          <div class="text-center space-y-5">
+            <div class="text-6xl animate-jelly">🏆</div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-purple-800">You Are Ready to Play!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+              <div class="bg-pink-50 border-2 border-pink-200 p-4 rounded-3xl">
+                <div class="font-bold text-pink-800 text-lg mb-1">👀 Clue #1: "than"</div>
+                <p class="text-sm text-slate-700">Comparing <strong>2 things</strong>? Look for <strong>than</strong> and pick <strong>-er</strong> or <strong>more</strong>!</p>
+              </div>
+              <div class="bg-purple-50 border-2 border-purple-200 p-4 rounded-3xl">
+                <div class="font-bold text-purple-800 text-lg mb-1">👀 Clue #2: "the ... of all"</div>
+                <p class="text-sm text-slate-700">Comparing <strong>3 or more</strong>? Look for <strong>the</strong> and pick <strong>-est</strong> or <strong>most</strong>!</p>
+              </div>
+            </div>
+            <button
+              onclick="switchToGameFromDeck()"
+              class="squishy-btn px-8 py-4 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 text-xl font-bold animate-glow"
+            >
+              Start Practice Game Now! 🚀
+            </button>
+          </div>
+        `
+      }
+    ];
+
+    function openLearningDeck() {
+      document.getElementById("screenDeck").classList.remove("hidden");
+      document.getElementById("screenGame").classList.add("hidden");
+      document.getElementById("screenSummary").classList.add("hidden");
+      document.getElementById("midGameDifficultyWrapper").classList.add("hidden");
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const slide = learningSlides[state.currentSlide];
+      document.getElementById("deckSlideCounter").textContent = `Slide ${state.currentSlide + 1} of ${learningSlides.length}`;
+
+      const dotsContainer = document.getElementById("deckTrailDots");
+      dotsContainer.innerHTML = learningSlides
+        .map((_, idx) => {
+          const active = idx === state.currentSlide;
+          const passed = idx < state.currentSlide;
+          return `<button onclick="jumpToSlide(${idx})" class="w-4 h-4 rounded-full transition-all ${
+            active ? "bg-purple-600 scale-125" : passed ? "bg-pink-400" : "bg-slate-200"
+          }" title="Go to Slide ${idx + 1}"></button>`;
+        })
+        .join("");
+
+      const stage = document.getElementById("deckSlideStage");
+      stage.classList.remove("animate-slide-pop");
+      void stage.offsetWidth;
+      stage.classList.add("animate-slide-pop");
+      stage.innerHTML = slide.html;
+
+      document.getElementById("prevSlideBtn").disabled = state.currentSlide === 0;
+      const nextBtn = document.getElementById("nextSlideBtn");
+      if (state.currentSlide === learningSlides.length - 1) {
+        nextBtn.textContent = "Start Game 🎮";
+      } else {
+        nextBtn.textContent = "Next Squishy Card ➡️";
+      }
+
+      speakText(slide.tts);
+    }
+
+    function changeSlide(delta) {
+      if (state.currentSlide + delta >= learningSlides.length) {
+        switchToGameFromDeck();
+        return;
+      }
+      if (state.currentSlide + delta < 0) return;
+      playSlideWhoosh();
+      state.currentSlide += delta;
+      renderSlide();
+    }
+
+    function jumpToSlide(index) {
+      playSlideWhoosh();
+      state.currentSlide = index;
+      renderSlide();
+    }
+
+    function readCurrentSlide() {
+      playSquishPop();
+      speakText(learningSlides[state.currentSlide].tts);
+    }
+
+    function switchToGameFromDeck() {
+      playSquishPop();
+      document.getElementById("screenDeck").classList.add("hidden");
+      startPracticeGame();
+    }
+
+    function backToDeckFromGame() {
+      playSquishPop();
+      clearInterval(state.timerInterval);
+      document.getElementById("screenGame").classList.add("hidden");
+      openLearningDeck();
+    }
+
+    /* ==========================================================================
+       QUESTION BANK (12 Distinct MOE P2 Questions per Difficulty Tier = 36 Total!)
+       ========================================================================== */
+    const questionBank = {
+      Easy: [
+        {
+          prompt: "The pink squishy cat is _____ than the blue squishy mouse.",
+          base: "big",
+          options: ["bigger", "biggest", "big", "more big"],
+          answer: "bigger",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🐭", size: "text-4xl", label: "blue mouse" },
+            { emoji: "🐱", size: "text-7xl", label: "pink cat" }
+          ],
+          socraticHint: "Look at the word 'than' after the blank! Are we comparing 2 toys or 3 toys? Remember to double the 'g'!"
+        },
+        {
+          prompt: "Out of all three balls, the yellow beach ball is the _____.",
+          base: "big",
+          options: ["biggest", "bigger", "big", "most big"],
+          answer: "biggest",
+          skillTag: "Short Adjective (-est)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "⚽", size: "text-3xl", label: "Ball 1" },
+            { emoji: "🏀", size: "text-5xl", label: "Ball 2" },
+            { emoji: "🟡", size: "text-7xl", label: "Ball 3" }
+          ],
+          socraticHint: "Count how many balls there are: 'Out of all three balls'! And look at the word 'the' right before the blank."
+        },
+        {
+          prompt: "A racing car is _____ than a bicycle.",
+          base: "fast",
+          options: ["faster", "fastest", "fast", "more fast"],
+          answer: "faster",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🚲", size: "text-5xl", label: "bicycle" },
+            { emoji: "🏎️", size: "text-6xl", label: "racing car" }
+          ],
+          socraticHint: "We are comparing 2 vehicles (a racing car and a bicycle) and we see the word 'than'. Which ending goes with 2 things?"
+        },
+        {
+          prompt: "The giraffe is the _____ animal in the squishy zoo.",
+          base: "tall",
+          options: ["tallest", "taller", "tall", "most tall"],
+          answer: "tallest",
+          skillTag: "Short Adjective (-est)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🐇", size: "text-3xl", label: "rabbit" },
+            { emoji: "🦓", size: "text-5xl", label: "zebra" },
+            { emoji: "🦒", size: "text-7xl", label: "giraffe" }
+          ],
+          socraticHint: "We are comparing the giraffe to ALL the animals in the zoo! Look at the clue word 'the' before the blank."
+        },
+        {
+          prompt: "My new pillow is _____ than my old pillow.",
+          base: "soft",
+          options: ["softer", "softest", "soft", "more soft"],
+          answer: "softer",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🧱", size: "text-4xl", label: "old pillow" },
+            { emoji: "☁️", size: "text-6xl", label: "new pillow" }
+          ],
+          socraticHint: "How many pillows are we comparing? Just two! And 'than' is right after the blank."
+        },
+        {
+          prompt: "An ant is _____ than a puppy.",
+          base: "small",
+          options: ["smaller", "smallest", "small", "more small"],
+          answer: "smaller",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🐜", size: "text-3xl", label: "ant" },
+            { emoji: "🐶", size: "text-6xl", label: "puppy" }
+          ],
+          socraticHint: "Compare the ant and the puppy. There are 2 creatures and the clue word 'than' is waiting!"
+        },
+        {
+          prompt: "Mount Everest is the _____ mountain in the world.",
+          base: "high",
+          options: ["highest", "higher", "high", "most high"],
+          answer: "highest",
+          skillTag: "Short Adjective (-est)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "⛰️", size: "text-4xl", label: "Hill" },
+            { emoji: "🏔️", size: "text-7xl", label: "Everest" }
+          ],
+          socraticHint: "Is Mount Everest compared to just one hill, or every mountain in the whole world? Notice 'the' before the blank!"
+        },
+        {
+          prompt: "Ice cream is _____ than warm milk.",
+          base: "cold",
+          options: ["colder", "coldest", "cold", "more cold"],
+          answer: "colder",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🥛", size: "text-5xl", label: "warm milk" },
+            { emoji: "🍨", size: "text-6xl", label: "ice cream" }
+          ],
+          socraticHint: "Look closely at the two drinks/treats being compared and the word 'than' after the blank."
+        },
+        {
+          prompt: "Tim is the _____ runner in Primary 2!",
+          base: "fast",
+          options: ["fastest", "faster", "fast", "most fast"],
+          answer: "fastest",
+          skillTag: "Short Adjective (-est)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🏃", size: "text-4xl", label: "Runner 1" },
+            { emoji: "🏃‍♀️", size: "text-5xl", label: "Runner 2" },
+            { emoji: "🥇", size: "text-7xl", label: "Tim" }
+          ],
+          socraticHint: "Tim is compared with everyone in Primary 2! Which ending shows number 1 out of a whole group?"
+        },
+        {
+          prompt: "A snake is _____ than a caterpillar.",
+          base: "long",
+          options: ["longer", "longest", "long", "more long"],
+          answer: "longer",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🐛", size: "text-4xl", label: "caterpillar" },
+            { emoji: "🐍", size: "text-6xl", label: "snake" }
+          ],
+          socraticHint: "Count the animals: 1 snake and 1 caterpillar. When comparing 2 things with 'than', what do we add to 'long'?"
+        },
+        {
+          prompt: "This rainbow cake is the _____ cake in the bakery!",
+          base: "sweet",
+          options: ["sweetest", "sweeter", "sweet", "most sweet"],
+          answer: "sweetest",
+          skillTag: "Short Adjective (-est)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🧁", size: "text-4xl", label: "Cupcake" },
+            { emoji: "🍰", size: "text-5xl", label: "Slice" },
+            { emoji: "🎂", size: "text-7xl", label: "Rainbow Cake" }
+          ],
+          socraticHint: "Look at the phrase 'in the bakery' and the word 'the' before the blank. That means we are comparing many cakes!"
+        },
+        {
+          prompt: "Grandpa is _____ than my baby sister.",
+          base: "old",
+          options: ["older", "oldest", "old", "more old"],
+          answer: "older",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "👶", size: "text-4xl", label: "baby sister" },
+            { emoji: "👴", size: "text-6xl", label: "Grandpa" }
+          ],
+          socraticHint: "We are comparing 2 family members (Grandpa and baby sister) using the word 'than'."
+        }
+      ],
+
+      Medium: [
+        {
+          prompt: "The strawberry squishy is _____ than the plain bun squishy.",
+          base: "delicious",
+          options: ["more delicious", "most delicious", "deliciouser", "deliciousest"],
+          answer: "more delicious",
+          skillTag: "Long Adjective (more)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🥯", size: "text-5xl", label: "plain bun" },
+            { emoji: "🍓", size: "text-6xl", label: "strawberry squishy" }
+          ],
+          socraticHint: "Clap the beats in 'de-li-cious' (3 claps!). For long words comparing 2 things with 'than', do we add -er or put a helper word in front?"
+        },
+        {
+          prompt: "Chef Mochi's rainbow sundae is the _____ dessert on the menu!",
+          base: "delicious",
+          options: ["most delicious", "more delicious", "deliciousest", "delicious"],
+          answer: "most delicious",
+          skillTag: "Long Adjective (most)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🍪", size: "text-4xl", label: "Cookie" },
+            { emoji: "🍩", size: "text-5xl", label: "Donut" },
+            { emoji: "🍨", size: "text-7xl", label: "Rainbow Sundae" }
+          ],
+          socraticHint: "'Delicious' is a long word! And look at 'the _____ dessert on the menu'—we are comparing ALL desserts!"
+        },
+        {
+          prompt: "A butterfly is _____ than a housefly.",
+          base: "colourful",
+          options: ["more colourful", "most colourful", "colourfuller", "colourful"],
+          answer: "more colourful",
+          skillTag: "Long Adjective (more)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🪰", size: "text-4xl", label: "housefly" },
+            { emoji: "🦋", size: "text-7xl", label: "butterfly" }
+          ],
+          socraticHint: "Count the syllables: col-our-ful (3 beats). Since we compare 2 insects with 'than', which helper word goes before 'colourful'?"
+        },
+        {
+          prompt: "Today is the _____ day of my school holidays!",
+          base: "happy",
+          options: ["happiest", "happier", "happyest", "most happy"],
+          answer: "happiest",
+          skillTag: "Spelling Rule (-y to -iest)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "🙂", size: "text-4xl", label: "Mon" },
+            { emoji: "😄", size: "text-5xl", label: "Tue" },
+            { emoji: "🥳", size: "text-7xl", label: "Today!" }
+          ],
+          socraticHint: "Look at the word 'happy' ending in 'y', and notice 'the' before the blank. Remember to change 'y' to 'i' before adding -est!"
+        },
+        {
+          prompt: "A watermelon is _____ than an apple.",
+          base: "heavy",
+          options: ["heavier", "heaviest", "heavyer", "more heavy"],
+          answer: "heavier",
+          skillTag: "Spelling Rule (-y to -ier)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "🍎", size: "text-4xl", label: "apple" },
+            { emoji: "🍉", size: "text-7xl", label: "watermelon" }
+          ],
+          socraticHint: "'Heavy' ends with a 'y'. When comparing 2 fruits with 'than', change the 'y' to 'i' and add -er!"
+        },
+        {
+          prompt: "That peacock has the _____ feathers in the whole park.",
+          base: "beautiful",
+          options: ["most beautiful", "more beautiful", "beautifulest", "beautifuller"],
+          answer: "most beautiful",
+          skillTag: "Long Adjective (most)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🐦", size: "text-4xl", label: "Sparrow" },
+            { emoji: "🦜", size: "text-5xl", label: "Parrot" },
+            { emoji: "🦚", size: "text-7xl", label: "Peacock" }
+          ],
+          socraticHint: "'Beau-ti-ful' has 3 beats, so we never add -est to the end. Look at 'the' and 'in the whole park'!"
+        },
+        {
+          prompt: "This unicorn slime is _____ than the green slime.",
+          base: "pretty",
+          options: ["prettier", "prettiest", "prettyer", "more pretty"],
+          answer: "prettier",
+          skillTag: "Spelling Rule (-y to -ier)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "🦠", size: "text-5xl", label: "green slime" },
+            { emoji: "🦄", size: "text-6xl", label: "unicorn slime" }
+          ],
+          socraticHint: "'Pretty' ends in 'y' and we are comparing 2 slimes with 'than'. Change 'y' to 'i' first!"
+        },
+        {
+          prompt: "Reading a storybook is _____ than watching ads on TV.",
+          base: "interesting",
+          options: ["more interesting", "most interesting", "interestinger", "interesting"],
+          answer: "more interesting",
+          skillTag: "Long Adjective (more)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "📺", size: "text-4xl", label: "TV ads" },
+            { emoji: "📚", size: "text-6xl", label: "storybook" }
+          ],
+          socraticHint: "'In-ter-est-ing' is a long adjective! When comparing 2 activities with 'than', use 'more' in front."
+        },
+        {
+          prompt: "Among all the puppies, Coco is the _____ sleeper.",
+          base: "lazy",
+          options: ["laziest", "lazier", "lazyest", "most lazy"],
+          answer: "laziest",
+          skillTag: "Spelling Rule (-y to -iest)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "🐶", size: "text-4xl", label: "Pup 1" },
+            { emoji: "🐕", size: "text-5xl", label: "Pup 2" },
+            { emoji: "😴", size: "text-7xl", label: "Coco" }
+          ],
+          socraticHint: "Look at the clue 'Among all the puppies' and 'the'. Change the 'y' in 'lazy' to 'i' and add -est!"
+        },
+        {
+          prompt: "The giant panda is _____ than the tiny hamster.",
+          base: "fat",
+          options: ["fatter", "fattest", "fater", "more fat"],
+          answer: "fatter",
+          skillTag: "Doubling Consonant (-tter)",
+          mistakeCategory: "Double Consonant Spelling",
+          visual: [
+            { emoji: "🐹", size: "text-4xl", label: "hamster" },
+            { emoji: "🐼", size: "text-7xl", label: "panda" }
+          ],
+          socraticHint: "'Fat' is a short word with one vowel in the middle (f-a-t). Remember to double the 't' before adding -er!"
+        },
+        {
+          prompt: "This is the _____ toy in the entire squishy shop!",
+          base: "expensive",
+          options: ["most expensive", "more expensive", "expensivest", "expensive"],
+          answer: "most expensive",
+          skillTag: "Long Adjective (most)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🪙", size: "text-4xl", label: "$2" },
+            { emoji: "💵", size: "text-5xl", label: "$10" },
+            { emoji: "💎", size: "text-7xl", label: "$50 Toy" }
+          ],
+          socraticHint: "'Ex-pen-sive' has 3 beats. And we are comparing it to every toy in the entire shop!"
+        },
+        {
+          prompt: "A sunny morning is _____ than a rainy afternoon.",
+          base: "bright",
+          options: ["brighter", "brightest", "more bright", "bright"],
+          answer: "brighter",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🌧️", size: "text-5xl", label: "rainy" },
+            { emoji: "☀️", size: "text-6xl", label: "sunny" }
+          ],
+          socraticHint: "We are comparing 2 times of day using 'than'. Which ending goes on 'bright'?"
+        }
+      ],
+
+      Challenge: [
+        {
+          prompt: "Maya's drawing is _____ than mine, so she won second prize.",
+          base: "good",
+          options: ["better", "best", "gooder", "more good"],
+          answer: "better",
+          skillTag: "Irregular Adjective (good)",
+          mistakeCategory: "Irregular Forms (good/bad)",
+          visual: [
+            { emoji: "🎨", size: "text-5xl", label: "My drawing" },
+            { emoji: "🖼️", size: "text-6xl", label: "Maya's drawing" }
+          ],
+          socraticHint: "'Good' is a super special irregular word! We never say 'gooder'. Comparing 2 drawings with 'than' uses: good -> _____ -> best."
+        },
+        {
+          prompt: "That was the _____ magic trick in the whole school concert!",
+          base: "good",
+          options: ["best", "better", "goodest", "most good"],
+          answer: "best",
+          skillTag: "Irregular Adjective (good)",
+          mistakeCategory: "Irregular Forms (good/bad)",
+          visual: [
+            { emoji: "🎩", size: "text-4xl", label: "Trick 1" },
+            { emoji: "🪄", size: "text-5xl", label: "Trick 2" },
+            { emoji: "🌟", size: "text-7xl", label: "Top Trick!" }
+          ],
+          socraticHint: "'Good' changes completely! When something is number 1 in the whole concert ('the _____'), is it 'better' or 'best'?"
+        },
+        {
+          prompt: "Spilling juice on my homework was _____ than forgetting my pencil.",
+          base: "bad",
+          options: ["worse", "worst", "badder", "more bad"],
+          answer: "worse",
+          skillTag: "Irregular Adjective (bad)",
+          mistakeCategory: "Irregular Forms (good/bad)",
+          visual: [
+            { emoji: "✏️", size: "text-5xl", label: "no pencil" },
+            { emoji: "🧃", size: "text-6xl", label: "spilled juice" }
+          ],
+          socraticHint: "'Bad' is also a special word! We never say 'badder'. When comparing 2 things with 'than': bad -> _____ -> worst."
+        },
+        {
+          prompt: "Which of these three puzzles is the _____ to solve?",
+          base: "difficult",
+          options: ["most difficult", "more difficult", "difficultest", "difficulter"],
+          answer: "most difficult",
+          skillTag: "Long Adjective (most)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🧩", size: "text-4xl", label: "10 pcs" },
+            { emoji: "🧩", size: "text-5xl", label: "50 pcs" },
+            { emoji: "🧠", size: "text-7xl", label: "500 pcs" }
+          ],
+          socraticHint: "Count the puzzles: 'three puzzles'! And 'dif-fi-cult' is a long word. Which helper word goes after 'the'?"
+        },
+        {
+          prompt: "Be careful! Do not pick a double comparative. Choose the correct sentence:",
+          base: "big",
+          options: [
+            "An elephant is bigger than a hippo.",
+            "An elephant is more bigger than a hippo.",
+            "An elephant is biggest than a hippo.",
+            "An elephant is more big than a hippo."
+          ],
+          answer: "An elephant is bigger than a hippo.",
+          skillTag: "Error Detection (No Double -er)",
+          mistakeCategory: "Double Comparative (more bigger)",
+          visual: [
+            { emoji: "🦛", size: "text-5xl", label: "hippo" },
+            { emoji: "🐘", size: "text-7xl", label: "elephant" }
+          ],
+          socraticHint: "Remember our rule: NEVER use 'more' AND '-er' together! Pick the clean, correct sentence comparing 2 animals."
+        },
+        {
+          prompt: "Today's rainstorm is the _____ storm we have seen all year!",
+          base: "bad",
+          options: ["worst", "worse", "baddest", "most bad"],
+          answer: "worst",
+          skillTag: "Irregular Adjective (bad)",
+          mistakeCategory: "Irregular Forms (good/bad)",
+          visual: [
+            { emoji: "🌦️", size: "text-4xl", label: "Drizzle" },
+            { emoji: "🌧️", size: "text-5xl", label: "Rain" },
+            { emoji: "⛈️", size: "text-7xl", label: "Today's Storm" }
+          ],
+          socraticHint: "We are comparing today's storm to every storm all year ('the _____ storm'). Remember: bad -> worse -> _____!"
+        },
+        {
+          prompt: "A golden retriever is _____ than a wild wolf.",
+          base: "friendly",
+          options: ["friendlier", "friendliest", "friendlyer", "more friendly"],
+          answer: "friendlier",
+          skillTag: "Spelling Rule (-y to -ier)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "🐺", size: "text-5xl", label: "wild wolf" },
+            { emoji: "🐕", size: "text-6xl", label: "retriever" }
+          ],
+          socraticHint: "'Friendly' ends with 'y'. When comparing 2 animals with 'than', change 'y' to 'i' and add -er!"
+        },
+        {
+          prompt: "This sofa is the _____ seat in our living room.",
+          base: "comfortable",
+          options: ["most comfortable", "more comfortable", "comfortablest", "comfortabler"],
+          answer: "most comfortable",
+          skillTag: "Long Adjective (most)",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🪑", size: "text-4xl", label: "Stool" },
+            { emoji: "💺", size: "text-5xl", label: "Chair" },
+            { emoji: "🛋️", size: "text-7xl", label: "Sofa" }
+          ],
+          socraticHint: "'Com-fort-a-ble' has 4 syllables! And look at 'the _____ seat in our living room' (comparing all seats)."
+        },
+        {
+          prompt: "The desert is _____ than the tropical rainforest.",
+          base: "hot",
+          options: ["hotter", "hottest", "hoter", "more hot"],
+          answer: "hotter",
+          skillTag: "Doubling Consonant (-tter)",
+          mistakeCategory: "Double Consonant Spelling",
+          visual: [
+            { emoji: "🌴", size: "text-5xl", label: "rainforest" },
+            { emoji: "🏜️", size: "text-6xl", label: "desert" }
+          ],
+          socraticHint: "'Hot' is a short 3-letter word (h-o-t). Double the last consonant 't' before adding -er!"
+        },
+        {
+          prompt: "Spot the right grammar! Which sentence compares 3 cupcakes properly?",
+          base: "delicious",
+          options: [
+            "The chocolate cupcake is the most delicious of all.",
+            "The chocolate cupcake is the more delicious of all.",
+            "The chocolate cupcake is the deliciousest of all.",
+            "The chocolate cupcake is most delicious than all."
+          ],
+          answer: "The chocolate cupcake is the most delicious of all.",
+          skillTag: "Sentence Mastery",
+          mistakeCategory: "Long Adjectives (more/most)",
+          visual: [
+            { emoji: "🧁", size: "text-4xl", label: "Vanilla" },
+            { emoji: "🧁", size: "text-5xl", label: "Berry" },
+            { emoji: "🍫", size: "text-7xl", label: "Chocolate" }
+          ],
+          socraticHint: "When comparing 3 cupcakes ('of all'), we need 'the' + 'most' + the long adjective!"
+        },
+        {
+          prompt: "A feather is _____ than a brick.",
+          base: "light",
+          options: ["lighter", "lightest", "more light", "light"],
+          answer: "lighter",
+          skillTag: "Short Adjective (-er)",
+          mistakeCategory: "Short -er vs -est",
+          visual: [
+            { emoji: "🪶", size: "text-5xl", label: "feather" },
+            { emoji: "🧱", size: "text-5xl", label: "brick" }
+          ],
+          socraticHint: "Comparing 2 objects with 'than'—add -er to 'light'!"
+        },
+        {
+          prompt: "July was the _____ month of the whole year in Singapore.",
+          base: "sunny",
+          options: ["sunniest", "sunnier", "sunnyest", "most sunny"],
+          answer: "sunniest",
+          skillTag: "Spelling Rule (-y to -iest)",
+          mistakeCategory: "Spelling (-y to -ier/-iest)",
+          visual: [
+            { emoji: "⛅", size: "text-4xl", label: "May" },
+            { emoji: "🌤️", size: "text-5xl", label: "June" },
+            { emoji: "☀️", size: "text-7xl", label: "July" }
+          ],
+          socraticHint: "We are comparing July to all 12 months ('the _____ month of the whole year'). Change 'y' in 'sunny' to 'i' and add -est!"
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       RANDOMIZATION & GAME FLOW LOGIC
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getTimerForDifficulty(diff) {
+      if (diff === "Easy") return 210;      // 3 min 30 sec
+      if (diff === "Challenge") return 120; // 2 min 00 sec
+      return 150;                           // Medium default: 2 min 30 sec
+    }
+
+    function startPracticeGame() {
+      document.getElementById("screenGame").classList.remove("hidden");
+      document.getElementById("screenSummary").classList.add("hidden");
+      document.getElementById("midGameDifficultyWrapper").classList.remove("hidden");
+      document.getElementById("midGameDifficultySelect").value = state.difficulty;
+
+      // Pick 10 freshly shuffled questions from the chosen difficulty pool
+      const pool = questionBank[state.difficulty] || questionBank.Medium;
+      state.questions = shuffleArray(pool).slice(0, 10);
+      state.currentQIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.firstTryCount = 0;
+      state.mistakeTags = [];
+      state.brainRestShown = false;
+
+      startMissionTimer();
+      renderQuestion();
+    }
+
+    /* Dynamic Mid-Game Difficulty Switching (Pedagogical Rule #2) */
+    function switchDifficultyMidGame(newDiff) {
+      playSquishPop();
+      state.difficulty = newDiff;
+      const pool = questionBank[newDiff] || questionBank.Medium;
+      const freshShuffled = shuffleArray(pool);
+
+      // Keep student's current question progress index, score, and streak intact!
+      for (let i = state.currentQIndex; i < 10; i++) {
+        state.questions[i] = freshShuffled[i % freshShuffled.length];
+      }
+
+      // Adjust remaining timer proportionally
+      state.timerSeconds = getTimerForDifficulty(newDiff);
+      updateTimerDisplay();
+
+      speakText(`Switched to ${newDiff} level! Your stars and progress are saved.`);
+      renderQuestion();
+    }
+
+    function startMissionTimer() {
+      clearInterval(state.timerInterval);
+      state.timerSeconds = getTimerForDifficulty(state.difficulty);
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(state.timerInterval);
+          // Gentle urgency: finish gracefully if timer reaches 0
+          finishMission();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+      const secs = String(state.timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentQIndex];
+      state.currentAttemptCount = 0;
+      state.questionSolved = false;
+
+      // Update Header Stats
+      document.getElementById("questionProgressText").textContent = `${state.currentQIndex + 1} / ${state.questions.length}`;
+      document.getElementById("streakDisplay").textContent = `${state.streak} in a row`;
+      document.getElementById("scoreDisplay").textContent = `${state.score} pts`;
+      document.getElementById("gameProgressBar").style.width = `${((state.currentQIndex + 1) / state.questions.length) * 100}%`;
+
+      document.getElementById("questionSkillTag").textContent = `${state.difficulty} • ${q.skillTag}`;
+      document.getElementById("questionPromptText").textContent = q.prompt;
+      document.getElementById("questionBaseWordHint").textContent = `Base adjective: (${q.base})`;
+
+      // Render Interactive Visual Aid Comparison
+      const visualStage = document.getElementById("questionVisualAid");
+      visualStage.innerHTML = q.visual
+        .map(
+          (item) => `
+          <div onclick="this.classList.remove('animate-jelly'); void this.offsetWidth; this.classList.add('animate-jelly'); playSquishPop();"
+            class="cursor-pointer flex flex-col items-center p-2 rounded-2xl hover:bg-white/70 transition">
+            <span class="${item.size} leading-none mb-1">${item.emoji}</span>
+            <span class="text-xs font-bold text-slate-600 bg-white/80 px-2.5 py-0.5 rounded-full">${item.label}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      // Shuffle answer options dynamically on every render
+      const shuffledOptions = shuffleArray(q.options);
+      const optionsGrid = document.getElementById("optionsGrid");
+      optionsGrid.innerHTML = shuffledOptions
+        .map(
+          (opt) => `
+          <button
+            onclick="submitAnswer(this, '${opt.replace(/'/g, "\\'")}')"
+            class="option-btn squishy-btn bg-white hover:bg-purple-50 border-3 border-purple-200 text-slate-800 text-lg sm:text-xl py-4 px-5 text-center"
+          >
+            ${opt}
+          </button>
+        `
+        )
+        .join("");
+
+      // Hide Feedback Banner
+      const fb = document.getElementById("feedbackBanner");
+      fb.classList.add("hidden");
+      document.getElementById("nextQuestionBtn").classList.add("hidden");
+
+      // Trigger bounce animation on card
+      const card = document.getElementById("questionCard");
+      card.classList.remove("animate-slide-pop");
+      void card.offsetWidth;
+      card.classList.add("animate-slide-pop");
+
+      speakCurrentQuestion();
+    }
+
+    function speakCurrentQuestion() {
+      const q = state.questions[state.currentQIndex];
+      speakText(`${q.prompt}. Base word: ${q.base}.`);
+    }
+
+    function submitAnswer(btnEl, selectedOption) {
+      if (state.questionSolved) return;
+
+      const q = state.questions[state.currentQIndex];
+      state.currentAttemptCount++;
+
+      const fb = document.getElementById("feedbackBanner");
+      const fbTitle = document.getElementById("feedbackTitle");
+      const fbMsg = document.getElementById("feedbackMessage");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+
+      if (selectedOption === q.answer) {
+        // CORRECT ANSWER!
+        state.questionSolved = true;
+        playCorrectChime();
+
+        btnEl.classList.remove("bg-white", "border-purple-200");
+        btnEl.classList.add("bg-emerald-400", "border-emerald-600", "text-slate-950", "animate-jelly");
+
+        // Disable remaining option buttons
+        document.querySelectorAll(".option-btn").forEach((b) => {
+          b.disabled = true;
+          if (b !== btnEl) b.classList.add("opacity-55");
+        });
+
+        // Gamified Scoring: First-Try Bonus + Streak Multiplier
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+        const isFirstTry = state.currentAttemptCount === 1;
+        if (isFirstTry) state.firstTryCount++;
+
+        const basePoints = isFirstTry ? 100 : 50;
+        const streakBonus = state.streak >= 2 ? state.streak * 15 : 0;
+        const earned = basePoints + streakBonus;
+        state.score += earned;
+
+        document.getElementById("streakDisplay").textContent = `${state.streak} in a row`;
+        document.getElementById("scoreDisplay").textContent = `${state.score} pts`;
+
+        fb.className = "mt-6 max-w-2xl mx-auto p-4 rounded-3xl border-2 border-emerald-400 bg-emerald-50 text-center animate-slide-pop";
+        fbTitle.textContent = isFirstTry
+          ? `🌟 First-Try Super Squish! +${earned} Stars!`
+          : `✨ Great Recovery! +${earned} Stars!`;
+        fbTitle.className = "text-lg font-bold text-emerald-900 mb-1";
+
+        const completedSentence = q.prompt.replace(/_{2,}/g, q.answer);
+        fbMsg.textContent = `"${completedSentence}"`;
+        fbMsg.className = "text-base font-semibold text-emerald-800";
+
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent =
+          state.currentQIndex === state.questions.length - 1
+            ? "Finish Mission & See Stars! 🏆"
+            : "Next Squishy Toy ➡️";
+
+        speakText(`Awesome! ${completedSentence}`);
+      } else {
+        // INCORRECT ANSWER -> SOCRATIC GUIDANCE (Never give away the answer!)
+        playGentleRetry();
+        state.streak = 0;
+        document.getElementById("streakDisplay").textContent = "0 in a row";
+
+        // Log misconception tag for Teacher Dashboard analytics
+        if (!state.mistakeTags.includes(q.mistakeCategory)) {
+          state.mistakeTags.push(q.mistakeCategory);
+        }
+
+        btnEl.disabled = true;
+        btnEl.classList.remove("bg-white", "border-purple-200");
+        btnEl.classList.add("bg-rose-100", "border-rose-300", "text-rose-800", "opacity-70");
+
+        fb.className = "mt-6 max-w-2xl mx-auto p-4 rounded-3xl border-2 border-amber-400 bg-amber-50 text-center animate-slide-pop";
+        fbTitle.textContent = "🤔 Hmm, let's think like a word detective!";
+        fbTitle.className = "text-lg font-bold text-amber-900 mb-1";
+        fbMsg.textContent = q.socraticHint;
+        fbMsg.className = "text-sm sm:text-base font-semibold text-amber-950";
+
+        speakText(`Hmm, let's think! ${q.socraticHint}`);
+      }
+    }
+
+    function advanceQuestion() {
+      playSquishPop();
+      state.currentQIndex++;
+
+      // Intentional Pause (Brain Rest) halfway through at Question 5
+      if (state.currentQIndex === 5 && !state.brainRestShown) {
+        state.brainRestShown = true;
+        document.getElementById("brainRestModal").classList.remove("hidden");
+        speakText("Halfway checkpoint! Pause and stretch your squishy brain!");
+        return;
+      }
+
+      if (state.currentQIndex >= state.questions.length) {
+        finishMission();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function closeBrainRestModal() {
+      playSquishPop();
+      document.getElementById("brainRestModal").classList.add("hidden");
+      renderQuestion();
+    }
+
+    /* ==========================================================================
+       MISSION COMPLETION & GOOGLE APPS SCRIPT SYNC (doPost & doGet)
+       ========================================================================== */
+    async function finishMission() {
+      clearInterval(state.timerInterval);
+      playCorrectChime();
+
+      document.getElementById("screenGame").classList.add("hidden");
+      document.getElementById("midGameDifficultyWrapper").classList.add("hidden");
+      document.getElementById("screenSummary").classList.remove("hidden");
+
+      document.getElementById("summaryStudentName").textContent = state.studentName;
+      document.getElementById("finalScoreStat").textContent = `${state.score} pts`;
+      document.getElementById("finalFirstTryStat").textContent = `${state.firstTryCount} / ${state.questions.length}`;
+      document.getElementById("finalStreakStat").textContent = `${state.bestStreak} 🔥`;
+      document.getElementById("finalLevelStat").textContent = state.difficulty;
+
+      speakText(`Squish-tastic work ${state.studentName}! You scored ${state.score} points!`);
+
+      // Post result to Google Sheets backend and refresh live class leaderboard
+      await postScoreToBackend();
+      await fetchLiveLeaderboard("summaryLeaderboardBody");
+    }
+
+    function replaySameLevel() {
+      playSquishPop();
+      startPracticeGame();
+    }
+
+    function stepUpChallenge() {
+      playSquishPop();
+      state.difficulty = "Challenge";
+      startPracticeGame();
+    }
+
+    async function postScoreToBackend() {
+      const statusText = document.getElementById("syncStatusText");
+      const mistakesSummary = state.mistakeTags.length > 0 ? state.mistakeTags.join(", ") : "None (Mastery!)";
+
+      const payload = {
+        Timestamp: new Date().toISOString(),
+        StudentName: state.studentName,
+        Class: state.studentClass,
+        Score: state.score,
+        Level: state.difficulty,
+        CommonMistakes: mistakesSummary
+      };
+
+      if (!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE") {
+        statusText.textContent = "Demo Mode: Ask your teacher to link the Class Sheet URL to sync across tablets!";
+        return;
+      }
+
+      try {
+        statusText.textContent = "Sending your stars to the class leaderboard...";
+        await fetch(GOOGLE_APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        statusText.textContent = "✅ Stars saved to the live class leaderboard!";
+      } catch (err) {
+        statusText.textContent = "⚠️ Could not reach class board right now, but great job!";
+      }
+    }
+
+    async function fetchLiveLeaderboard(targetTbodyId) {
+      const tbody = document.getElementById(targetTbodyId);
+      if (!tbody) return;
+
+      // Fallback sample data when teacher hasn't pasted the Web App URL yet
+      const sampleRows = [
+        { StudentName: "Chloe Lim", Class: "2 Care", Score: 1120, Level: "Challenge" },
+        { StudentName: "Ethan Tan", Class: "2 Care", Score: 980, Level: "Medium" },
+        { StudentName: "Nurul Aina", Class: "2 Integrity", Score: 940, Level: "Medium" }
+      ];
+
+      if (!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE") {
+        const combined = [...sampleRows];
+        if (state.studentName && state.score > 0) {
+          combined.push({
+            StudentName: `${state.studentName} (You!)`,
+            Class: state.studentClass,
+            Score: state.score,
+            Level: state.difficulty
+          });
+        }
+        renderLeaderboardRows(tbody, combined);
+        return;
+      }
+
+      try {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">Loading live class stars...</td></tr>`;
+        const response = await fetch(GOOGLE_APPS_SCRIPT_URL);
+        const data = await response.json();
+        const rows = Array.isArray(data) ? data : data.records || [];
+        renderLeaderboardRows(tbody, rows);
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-rose-500">Unable to load live leaderboard right now.</td></tr>`;
+      }
+    }
+
+    function renderLeaderboardRows(tbody, rows) {
+      const sorted = [...rows].sort((a, b) => Number(b.Score || 0) - Number(a.Score || 0)).slice(0, 15);
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">No stars recorded yet. Be the first!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted
+        .map((row, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          const isMe = state.studentName && String(row.StudentName).toLowerCase().includes(state.studentName.toLowerCase());
+          return `
+            <tr class="${isMe ? "bg-amber-50 font-bold text-purple-900" : "hover:bg-slate-50"}">
+              <td class="py-3 px-3 text-lg">${medal}</td>
+              <td class="py-3 px-3">${escapeHtml(row.StudentName || "Student")}</td>
+              <td class="py-3 px-3"><span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full text-xs">${escapeHtml(row.Class || "-")}</span></td>
+              <td class="py-3 px-3"><span class="bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full text-xs">${escapeHtml(row.Level || "Medium")}</span></td>
+              <td class="py-3 px-3 text-right font-bold text-amber-600">${Number(row.Score || 0)} ⭐</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function openLeaderboardModal() {
+      playSquishPop();
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+      fetchLiveLeaderboard("modalLeaderboardBody");
+    }
+
+    function closeLeaderboardModal() {
+      playSquishPop();
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
